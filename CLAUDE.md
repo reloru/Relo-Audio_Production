@@ -7,3 +7,9 @@
 * Before merging, check whether the branch fully addresses the reason it was opened, and whether any judgment call was made that the user would have decided differently. If so, ask before merging. The purpose is to consolidate what would otherwise become several follow-up PRs, not to seek permission.
 * Merge without asking when the work is unambiguous and complete.
 * Report the merge and the final state. Do not report intermediate PR lifecycle events.
+
+## Workspace layout
+* Source audio goes in `input/`; results go in `output/<input name>/`. Both are git-ignored, as are audio and video file extensions.
+* The container is temporary, so finished results are delivered to the user with SendUserFile.
+* Essentia models are in `/opt/essentia-models/` (Discogs-EffNet embeddings plus genre, mood/theme, instrument, danceability and voice/instrumental heads). `scripts/analyze.py` shows how to load them; each head's input and output node names are in its `.json` file.
+* `environment/setup.sh` is a copy of the environment's setup script. Edits to one go to the other.
